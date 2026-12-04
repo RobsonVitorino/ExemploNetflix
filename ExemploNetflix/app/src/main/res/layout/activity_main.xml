@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo_app"
+    tools:context=".MainActivity">
+
+    <!-- Guidelines verticais: dividem a largura para alinhar os ícones -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide25"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.25" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide50"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guide75"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.75" />
+
+    <!-- Barra vermelha do topo -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/materialToolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/vermelho_netflix"
+        app:title="Netflix"
+        app:titleTextColor="@color/branco"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Seta para baixo -->
+    <ImageView
+        android:id="@+id/imgSeta"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="Minimizar"
+        android:src="@drawable/icon_arrow_down"
+        app:layout_constraintTop_toBottomOf="@id/materialToolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Título da série -->
+    <TextView
+        android:id="@+id/textTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Velozes e Furiosos"
+        android:textColor="@color/branco"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgSeta" />
+
+    <!-- Temporada / episódio -->
+    <TextView
+        android:id="@+id/textEpisodio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="A melhor Franquia "
+        android:textColor="@color/cinza_claro"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textTitulo" />
+
+    <!-- Linha de 4 ícones: cada um centralizado em uma "coluna" das guidelines -->
+    <ImageView
+        android:id="@+id/imgMsg"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="Legendas"
+        android:src="@drawable/icon_msg"
+        app:layout_constraintTop_toBottomOf="@id/textEpisodio"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guide25" />
+
+    <ImageView
+        android:id="@+id/imgVolume"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="Volume"
+        android:src="@drawable/icon_volume"
+        app:layout_constraintTop_toTopOf="@id/imgMsg"
+        app:layout_constraintStart_toStartOf="@id/guide25"
+        app:layout_constraintEnd_toStartOf="@id/guide50" />
+
+    <ImageView
+        android:id="@+id/imgEstrela"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="Favoritar"
+        android:src="@drawable/icon_star"
+        app:layout_constraintTop_toTopOf="@id/imgMsg"
+        app:layout_constraintStart_toStartOf="@id/guide50"
+        app:layout_constraintEnd_toStartOf="@id/guide75" />
+
+    <ImageView
+        android:id="@+id/imgCopiar"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="Compartilhar"
+        android:src="@drawable/icon_copy"
+        app:layout_constraintTop_toTopOf="@id/imgMsg"
+        app:layout_constraintStart_toStartOf="@id/guide75"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Imagem da cena (coloque um arquivo cena.jpg em res/drawable) -->
+
+    <!-- Barra de progresso do vídeo -->
+    <ImageView
+        android:id="@+id/imgCena"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="Cena do episódio"
+        android:scaleType="centerCrop"
+        android:src="@drawable/cena"
+        app:layout_constraintDimensionRatio="16:12"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgMsg" />
+
+    <SeekBar
+        android:id="@+id/seekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:max="100"
+        android:progress="12"
+        android:progressTint="@color/vermelho_netflix"
+        android:thumbTint="@color/vermelho_netflix"
+        android:progressBackgroundTint="@color/cinza_claro"
+        app:layout_constraintTop_toBottomOf="@id/imgCena"
+        app:layout_constraintStart_toEndOf="@id/textInicio"
+        app:layout_constraintEnd_toStartOf="@id/textFim" />
+
+    <TextView
+        android:id="@+id/textInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="00:00"
+        android:textColor="@color/branco"
+        android:textSize="12sp"
+        app:layout_constraintTop_toTopOf="@id/seekBar"
+        app:layout_constraintBottom_toBottomOf="@id/seekBar"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textFim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:text="41:20"
+        android:textColor="@color/branco"
+        android:textSize="12sp"
+        app:layout_constraintTop_toTopOf="@id/seekBar"
+        app:layout_constraintBottom_toBottomOf="@id/seekBar"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Controles: voltar, play, pause -->
+    <ImageView
+        android:id="@+id/imgVoltar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="Voltar 10 segundos"
+        android:src="@drawable/icon_replay"
+        app:layout_constraintTop_toBottomOf="@id/seekBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guide25" />
+
+    <ImageView
+        android:id="@+id/imgPlay"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Reproduzir"
+        android:src="@drawable/icon_play"
+        app:layout_constraintTop_toTopOf="@id/imgVoltar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgPause"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Pausar"
+        android:src="@drawable/icon_pause"
+        app:layout_constraintTop_toTopOf="@id/imgVoltar"
+        app:layout_constraintStart_toStartOf="@id/guide75"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

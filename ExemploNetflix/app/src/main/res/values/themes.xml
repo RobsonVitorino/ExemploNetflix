@@ -1,0 +1,11 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ExemploNetflix" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vermelho_netflix</item>
+        <!-- Barra de status vermelha, igual ao exemplo -->
+        <item name="android:statusBarColor">@color/vermelho_netflix</item>
+        <item name="android:navigationBarColor">@color/black</item>
+    </style>
+
+    <style name="Theme.ExemploNetflix" parent="Base.Theme.ExemploNetflix" />
+</resources>
